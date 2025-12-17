@@ -1,0 +1,49 @@
+import "./App.css";
+import { useState } from "react";
+import HobbyList from "./components/HobbyList";
+import FavoriteHobbies from "./components/FavoriteHobbies";
+
+function App() {
+  const [inputValue, setInputValue] = useState("");
+
+  const [allHobbies, setAllHobbies] = useState([]);
+
+  const handleInputChange = (event) => {
+    setInputValue(event.target.value);
+  };
+
+  handlefavoriteHobbyClick = () => {
+    ;
+  }
+
+  const handleSaveClick = () => {
+
+    setAllHobbies([...allHobbies, inputValue]);
+    
+  };
+
+  return (
+    <div className="app">
+      <h1>My Hobbies</h1>
+      <div className="hobby-form">
+        <input
+          type="text"
+          placeholder="Enter a new hobby..."
+          className="hobby-input"
+          value={inputValue}
+          onChange={handleInputChange}
+        />
+        <button className="save-button" onClick={handleSaveClick}>
+          Save
+        </button>
+      </div>
+
+      <div className="container">
+        <HobbyList hobby={allHobbies} />
+        <FavoriteHobbies favoriteHobbies={favoriteHobbies}/>
+      </div>
+    </div>
+  );
+}
+
+export default App;

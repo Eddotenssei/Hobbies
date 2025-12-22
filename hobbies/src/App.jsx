@@ -12,9 +12,9 @@ function App() {
     setInputValue(event.target.value);
   };
 
-  const handleFavoriteHobbyClick = (h) => {
-    if (!favoriteHobbies.includes(h)) {
-      setFavoriteHobbies([...favoriteHobbies, h]);
+  const handleFavoriteHobbyClick = (that) => {
+    if (!favoriteHobbies.includes(that)) {
+      setFavoriteHobbies([...favoriteHobbies, that]);
     }
   };
 

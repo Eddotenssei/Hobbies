@@ -1,4 +1,4 @@
-export default function HobbyList({ hobby }) {
+export default function HobbyList({ hobby, handleFavoriteHobbyClick }) {
   if (hobby.length === 0) {
     return (
       <div className="hobby-list empty-state">
@@ -14,7 +14,12 @@ export default function HobbyList({ hobby }) {
         {hobby.map((h, index) => (
           <li key={index} className="hobby-item">
             <span className="hobby-name">{h}</span>
-            <button className="">⭐</button>
+            <button
+              onClick={() => handleFavoriteHobbyClick(h)}
+              className="favorite-button"
+            >
+              ⭐
+            </button>
           </li>
         ))}
       </ul>

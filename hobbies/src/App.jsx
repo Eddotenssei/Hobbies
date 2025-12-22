@@ -5,21 +5,22 @@ import FavoriteHobbies from "./components/FavoriteHobbies";
 
 function App() {
   const [inputValue, setInputValue] = useState("");
-
+  const [favoriteHobbies, setFavoriteHobbies] = useState([]);
   const [allHobbies, setAllHobbies] = useState([]);
 
   const handleInputChange = (event) => {
     setInputValue(event.target.value);
   };
 
-  handlefavoriteHobbyClick = () => {
-    ;
-  }
+  const handleFavoriteHobbyClick = (h) => {
+    if (!favoriteHobbies.includes(h)) {
+      setFavoriteHobbies([...favoriteHobbies, h]);
+    }
+  };
 
   const handleSaveClick = () => {
-
     setAllHobbies([...allHobbies, inputValue]);
-    
+    setInputValue("");
   };
 
   return (
@@ -39,9 +40,12 @@ function App() {
       </div>
 
       <div className="container">
-        <HobbyList hobby={allHobbies} />
-        <FavoriteHobbies favoriteHobbies={favoriteHobbies}/>
+        <HobbyList
+          hobby={allHobbies}
+          handleFavoriteHobbyClick={handleFavoriteHobbyClick}
+        />
       </div>
+      <FavoriteHobbies hobby={favoriteHobbies} />
     </div>
   );
 }
